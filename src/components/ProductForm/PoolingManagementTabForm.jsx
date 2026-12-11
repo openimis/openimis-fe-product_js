@@ -5,16 +5,16 @@ import { combine, useTranslations, useModulesManager, FormattedMessage, NumberIn
 import SectionTitle from "../SectionTitle";
 
 const StyledItem = styled('div')(({ theme }) => ({
-  ...theme.paper?.item ?? {},
+  ...(theme.paper?.item ?? {}),
 }));
 
 const StyledSectionHeader = styled('div')(({ theme }) => ({
-  ...theme.paper?.item ?? {},
+  ...(theme.paper?.item ?? {}),
   paddingBottom: 0,
 }));
 
 const StyledSectionTitle = styled('div')(({ theme }) => ({
-  ...theme.typography?.title ?? {},
+  ...(theme.typography?.title ?? {}),
 }));
 
 const StyledTable = styled('div')(({ theme }) => ({
@@ -22,11 +22,11 @@ const StyledTable = styled('div')(({ theme }) => ({
 }));
 
 const StyledTableTitle = styled('div')(({ theme }) => ({
-  ...theme.table?.title ?? {},
+  ...(theme.table?.title ?? {}),
 }));
 
 const StyledTableHeader = styled('div')(({ theme }) => ({
-  ...theme.table?.header ?? {},
+  ...(theme.table?.header ?? {}),
 }));
 
 const parseCycle = (cycle) => {
@@ -58,10 +58,12 @@ const CycleInput = React.memo((props) => {
     const computedCycle = currentValue.date && currentValue.month
       ? `${Number(currentValue.date).toString().padStart(2, "0")}-${Number(currentValue.month).toString().padStart(2, "0")}`
       : null;
-    if (computedCycle !== value) {
+    // A new product has no cycle yet (undefined): reporting null for it would reset the
+    // value, and the [value] effect above would then erase the day being typed.
+    if (computedCycle !== (value ?? null)) {
       onChange(computedCycle);
     }
-  }, [currentValue.date, currentValue.month, value]);
+  }, [currentValue.date, currentValue.month, value, onChange]);
 
   const { date } = currentValue;
   return (

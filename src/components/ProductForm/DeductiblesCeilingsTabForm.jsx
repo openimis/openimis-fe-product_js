@@ -75,10 +75,15 @@ const DeductiblesCeilingsTabForm = (props) => {
   };
 
   useEffect(() => {
-    if (!edited.ceilingType) {
-      onEditedChanged({ ...edited, ceilingType: product?.ceilingType || "INSUREE" });
+    if (edited.ceilingType) return;
+    // Only a new product defaults to Insuree. A saved one waits for fetchProduct: defaulting
+    // it while the request runs would re-save its deductibles and ceilings as Insuree.
+    if (!edited.uuid) {
+      onEditedChanged({ ...edited, ceilingType: "INSUREE" });
+    } else if (product?.ceilingType) {
+      onEditedChanged({ ...edited, ceilingType: product.ceilingType });
     }
-  }, []);
+  }, [edited.uuid, edited.ceilingType, product?.ceilingType]);
 
   useEffect(() => {}, [isSplit]);
   return (
@@ -213,7 +218,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.ceilingIp}
                       onChange={handleInputChange("ceilingIp")}
-                      onBlur={(event) => handleCeilingBlur("ceilingIp", event)}
                       displayNa
                       displayZero
                     />
@@ -225,7 +229,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.ceilingOp}
                       onChange={handleInputChange("ceilingOp")}
-                      onBlur={(event) => handleCeilingBlur("ceilingOp", event)}
                       displayNa
                       displayZero
                     />
@@ -239,7 +242,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                     readOnly={readOnly}
                     value={edited?.ceiling}
                     onChange={handleInputChange("ceiling")}
-                    onBlur={(event) => handleCeilingBlur("ceiling", event)}
                     displayNa
                     displayZero
                   />
@@ -259,7 +261,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.maxPolicyExtraMemberIp}
                       onChange={handleInputChange("maxPolicyExtraMemberIp")}
-                      onBlur={(event) => handleCeilingBlur("maxPolicyExtraMemberIp", event)}
                       displayNa
                       displayZero
                     />
@@ -271,7 +272,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.maxPolicyExtraMemberOp}
                       onChange={handleInputChange("maxPolicyExtraMemberOp")}
-                      onBlur={(event) => handleCeilingBlur("maxPolicyExtraMemberOp", event)}
                       displayNa
                       displayZero
                     />
@@ -285,7 +285,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                     readOnly={readOnly}
                     value={edited?.maxPolicyExtraMember}
                     onChange={handleInputChange("maxPolicyExtraMember")}
-                    onBlur={(event) => handleCeilingBlur("maxPolicyExtraMember", event)}
                     displayNa
                     displayZero
                   />
@@ -305,7 +304,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.maxCeilingPolicyIp}
                       onChange={handleInputChange("maxCeilingPolicyIp")}
-                      onBlur={(event) => handleCeilingBlur("maxCeilingPolicyIp", event)}
                       displayNa
                       displayZero
                     />
@@ -317,7 +315,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                       readOnly={readOnly}
                       value={edited?.maxCeilingPolicyOp}
                       onChange={handleInputChange("maxCeilingPolicyOp")}
-                      onBlur={(event) => handleCeilingBlur("maxCeilingPolicyOp", event)}
                       displayNa
                       displayZero
                     />
@@ -331,7 +328,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                     readOnly={readOnly}
                     value={edited?.maxCeilingPolicy}
                     onChange={handleInputChange("maxCeilingPolicy")}
-                    onBlur={(event) => handleCeilingBlur("maxCeilingPolicy", event)}
                     displayNa
                     displayZero
                   />
@@ -371,7 +367,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                   readOnly={readOnly}
                   value={edited?.maxAmountConsultation}
                   onChange={handleInputChange("maxAmountConsultation")}
-                  onBlur={(event) => handleCeilingBlur("maxAmountConsultation", event)}
                   displayNa
                   displayZero
                 />
@@ -397,7 +392,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                   readOnly={readOnly}
                   value={edited?.maxAmountSurgery}
                   onChange={handleInputChange("maxAmountSurgery")}
-                  onBlur={(event) => handleCeilingBlur("maxAmountSurgery", event)}
                   displayNa
                   displayZero
                 />
@@ -423,7 +417,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                   readOnly={readOnly}
                   value={edited?.maxAmountDelivery}
                   onChange={handleInputChange("maxAmountDelivery")}
-                  onBlur={(event) => handleCeilingBlur("maxAmountDelivery", event)}
                   displayNa
                   displayZero
                 />
@@ -449,7 +442,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                   readOnly={readOnly}
                   value={edited?.maxAmountHospitalization}
                   onChange={handleInputChange("maxAmountHospitalization")}
-                  onBlur={(event) => handleCeilingBlur("maxAmountHospitalization", event)}
                   displayNa
                   displayZero
                 />
@@ -475,7 +467,6 @@ const DeductiblesCeilingsTabForm = (props) => {
                   readOnly={readOnly}
                   value={edited?.maxAmountAntenatal}
                   onChange={handleInputChange("maxAmountAntenatal")}
-                  onBlur={(event) => handleCeilingBlur("maxAmountAntenatal", event)}
                   displayNa
                   displayZero
                 />
